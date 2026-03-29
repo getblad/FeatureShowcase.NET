@@ -3,8 +3,15 @@ using FeatureShowcase.Api;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1) OpenAPI generation (no UI included by default).
+// =====================================================================
+// OPENAPI — Built-in (.NET 9+) vs Swashbuckle (old)
+// =====================================================================
+
+// 1-new) Built-in OpenAPI: lightweight, no third-party package, doc only (no UI).
 builder.Services.AddOpenApi();
+
+// 1-old) Swashbuckle: third-party package for OpenAPI doc + Swagger UI.
+builder.Services.AddSwaggerGen();
 
 // =====================================================================
 // NEW WAY registrations
@@ -44,6 +51,11 @@ app.MapGet("/demo", () => new
 {
     info = "Each feature has a /new and /old endpoint for side-by-side comparison.",
 
+    // --- OpenAPI: Built-in (.NET 9+) vs Swashbuckle ---
+    OpenApi_New = "/openapi/v1.json (built-in, doc only, no UI)",
+    OpenApi_Old_Doc = "/swagger/v1/swagger.json (Swashbuckle-generated)",
+    OpenApi_Old_UI = "/swagger (Swagger UI — interactive, included in package)",
+
     // --- Keyed services (.NET 8) vs Factory pattern ---
     QuoteFun_New = "/new/quote/fun",
     QuoteFun_Old = "/old/quote/fun",
@@ -69,12 +81,20 @@ app.MapGet("/demo", () => new
     // --- ValueTask vs Task<T> ---
     Cache_New = "/new/cache/abc",
     Cache_Old = "/old/cache/abc",
-
-    OpenApi = "/openapi/v1.json",
 });
 
-// OpenAPI document endpoint.
+// =====================================================================
+// OPENAPI — Built-in (.NET 9+) vs Swashbuckle (old)
+// =====================================================================
+
+// NEW: Built-in OpenAPI document endpoint — no third-party dependency.
+// Serves the JSON doc only; pair with Scalar or similar for UI.
 app.MapOpenApi("/openapi/v1.json");
+
+// OLD: Swashbuckle middleware — generates its own OpenAPI doc AND ships a UI.
+// Requires the Swashbuckle.AspNetCore NuGet package.
+app.UseSwagger();    // serves /swagger/v1/swagger.json
+app.UseSwaggerUI();  // serves /swagger (interactive Swagger UI)
 
 // =====================================================================
 // KEYED SERVICES — .NET 8 (new) vs Factory pattern (old)
@@ -212,5 +232,4 @@ app.MapGet("/old/cache/{key}", async (string key, OldFastCacheService cache) =>
 
 app.Run();
 
-// Required for WebApplicationFactory in tests.
 public partial class Program { }

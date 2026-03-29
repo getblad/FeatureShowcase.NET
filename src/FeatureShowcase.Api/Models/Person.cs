@@ -11,3 +11,15 @@ public sealed class Person
         set => field = (value ?? string.Empty).Trim();
     } = string.Empty;
 }
+
+// OLD WAY: Before C# 14 field keyword, you had to declare a private field and manage it yourself.
+public sealed class OldPerson
+{
+    private string _name = string.Empty;
+
+    public string Name
+    {
+        get => _name;
+        set => _name = (value ?? string.Empty).Trim();
+    }
+}

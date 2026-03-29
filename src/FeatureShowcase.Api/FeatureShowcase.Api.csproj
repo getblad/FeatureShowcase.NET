@@ -9,8 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Required for AddOpenApi / MapOpenApi in minimal APIs -->
+    <!-- NEW WAY: Built-in OpenAPI support (.NET 9+) � doc generation only, no UI -->
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+    <!-- OLD WAY: Swashbuckle � third-party OpenAPI doc + Swagger UI -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.7" />
   </ItemGroup>
 
 </Project>
